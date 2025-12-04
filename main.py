@@ -9,7 +9,8 @@ def main():
     app = QApplication([])
     # Initialize design_pattern
     pipeline = Pipeline(FilterStage())
-    # Launch GUI application
+
+    # Launch GUI application and pass pipeline instance
     application = Homepage(pipeline)
     application.show()
 

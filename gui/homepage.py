@@ -32,5 +32,5 @@ class Homepage(QMainWindow):
         central_widget.setLayout(layout)
         self.setCentralWidget(central_widget)
 
-        # Process text on butten press
+        # Pass user input into the pipeline's first stage
         button.clicked.connect(lambda: pipeline.run(user_input))
