@@ -1,5 +1,7 @@
 from PyQt6.QtCore import QSize, Qt
 from PyQt6.QtWidgets import QApplication, QMainWindow, QVBoxLayout, QPushButton, QLineEdit, QLabel, QWidget, QTextEdit
+from sympy.codegen.ast import String
+
 
 # Subclass of QMainwWindow to customize application's main window
 class Homepage(QMainWindow):
@@ -34,7 +36,7 @@ class Homepage(QMainWindow):
         # Process text on butten press
         button.clicked.connect(lambda: self.get_input_text(user_input.toPlainText()))
 
-    def get_input_text(self, input_text):
+    def get_input_text(self, input_text: String):
         print(input_text)
 
 
