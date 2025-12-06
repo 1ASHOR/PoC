@@ -5,5 +5,5 @@ class Pipeline:
     def run(self, input_text):
         data = input_text
         for stage in self.stages:
-            data = stage(data)
+            data = stage.process(data)
         return data

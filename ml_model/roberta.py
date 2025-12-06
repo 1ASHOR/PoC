@@ -1,5 +1,4 @@
 import os
-
 import torch
 from datasets import load_dataset
 from transformers import RobertaTokenizer, RobertaForSequenceClassification, TrainingArguments, Trainer
@@ -56,7 +55,7 @@ class Roberta:
     def load_model(self):
         # If model directory does not exist, train model
         if not os.path.exists(self.model_dir):
-            self.train_model()
+            raise Exception("Trained model doesn't exist!")
 
         # Load model & tokenizer
         self.model = RobertaForSequenceClassification.from_pretrained(self.model_dir)

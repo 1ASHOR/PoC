@@ -1,3 +1,5 @@
+import threading
+
 from PyQt6.QtCore import QSize, Qt
 from PyQt6.QtWidgets import QApplication, QMainWindow, QVBoxLayout, QPushButton, QLineEdit, QLabel, QWidget, QTextEdit
 
@@ -6,6 +8,7 @@ from PyQt6.QtWidgets import QApplication, QMainWindow, QVBoxLayout, QPushButton,
 class Homepage(QMainWindow):
     def __init__(self, pipeline):
         super().__init__()
+        self.pipeline = pipeline
         # Define window name & size
         self.setWindowTitle("Homepage")
         self.setFixedSize(QSize(600, 300))
@@ -33,4 +36,12 @@ class Homepage(QMainWindow):
         self.setCentralWidget(central_widget)
 
         # Pass user input into the pipeline's first stage
-        button.clicked.connect(lambda: pipeline.run(user_input))
+        button.clicked.connect(lambda: self.analyze_text(user_input.toPlainText()))
+
+
+    def analyze_text(self, input):
+        thread = threading.Thread(target=self.pipeline_function(input))
+        thread.start()
+
+    def pipeline_function(self, text):
+            self.pipeline.run(text)
