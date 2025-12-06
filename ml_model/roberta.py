@@ -1,3 +1,6 @@
+import os
+
+import torch
 from datasets import load_dataset
 from transformers import RobertaTokenizer, RobertaForSequenceClassification, TrainingArguments, Trainer
 
@@ -48,3 +51,29 @@ class Roberta:
         tokenizer.save_pretrained(self.model_dir)
         print("Training complete and model saved!")
 
+
+    # Load model
+    def load_model(self):
+        # If model directory does not exist, train model
+        if not os.path.exists(self.model_dir):
+            self.train_model()
+
+        # Load model & tokenizer
+        self.model = RobertaForSequenceClassification.from_pretrained(self.model_dir)
+        self.tokenizer = RobertaTokenizer.from_pretrained(self.model_dir)
+        # Switch to evaluation mode || Turn off training behavior
+        self.model.eval()
+
+
+    # Prediction function
+    def predict(self, text):
+        if self.model is None or self.tokenizer is None:
+            self.load_model()
+
+        input = self.tokenizer(text, return_tensors="pt")
+        with torch.no_grad():
+            output = self.model(**input)
+
+        probs = torch.softmax(output.logits, dim=1)
+        hate_probability = float(probs[0][1])
+        return hate_probability
