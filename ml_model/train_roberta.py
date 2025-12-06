@@ -2,14 +2,14 @@ from datasets import load_dataset
 from transformers import RobertaTokenizer, RobertaForSequenceClassification, TrainingArguments, Trainer
 
 # Load dataset
-dataset = load_dataset("ethos", "binary")
+dataset = load_dataset("nikesh66/Hatespeech-Dataset")
 
 # Load tokenizer
 tokenizer = RobertaTokenizer.from_pretrained("roberta-base")
 
 # preprocessing function for the datset
 def preprocess(batch):
-    return tokenizer(batch["text"], padding="max_length", truncation=True)
+    return tokenizer(batch["tweet"], padding="max_length", truncation=True)
 
 # Apply the preprocess function to the dataset
 dataset = dataset.map(preprocess, batched=True)
