@@ -1,39 +1,50 @@
 from datasets import load_dataset
 from transformers import RobertaTokenizer, RobertaForSequenceClassification, TrainingArguments, Trainer
 
-# Load dataset
-dataset = load_dataset("hate_speech18")
 
-# Load tokenizer
-tokenizer = RobertaTokenizer.from_pretrained("roberta-base")
+class Roberta:
+    def __init__(self, model_dir="trained_roberta"):
+        self.model_dir = model_dir
+        self.model = None
+        self.tokenizer = None
 
-# preprocessing function for the datset
-def preprocess(batch):
-    return tokenizer(batch["text"], padding="max_length", truncation=True)
 
-# Apply the preprocess function to the dataset
-dataset = dataset.map(preprocess, batched=True)
+    def train_model(self):
+        print("Training the Roberta model")
+        # Load dataset
+        dataset = load_dataset("hate_speech18")
 
-# Load base model
-model = RobertaForSequenceClassification.from_pretrained("roberta-base", num_labels=2)
+        # Load tokenizer
+        tokenizer = RobertaTokenizer.from_pretrained("roberta-base")
 
-# Training setup
-training_args = TrainingArguments(
-    output_dir="roberta-base", #should be renamed
-    num_train_epochs=3,
-    per_device_train_batch_size=8,
-)
+        # preprocessing function for the datset
+        def preprocess(batch):
+            return tokenizer(batch["text"], padding="max_length", truncation=True)
 
-trainer = Trainer(
-    model=model,
-    args=training_args,
-    train_dataset=dataset["train"],
-    eval_dataset=dataset["validation"],
-)
+        # Apply the preprocess function to the dataset
+        dataset = dataset.map(preprocess, batched=True)
 
-# Train
-trainer.train()
+        # Load base model
+        model = RobertaForSequenceClassification.from_pretrained("roberta-base", num_labels=2)
 
-# Save model and tokenizer to reload later
-trainer.save_model("roberta-base")
-tokenizer.save_pretrained("roberta-base") #should be renamed to output dir
+        # Training setup arguments
+        training_args = TrainingArguments(
+            output_dir=self.model_dir,
+            num_train_epochs=3,
+            per_device_train_batch_size=8,
+        )
+
+        # Create trainer
+        trainer = Trainer(
+            model=model,
+            args=training_args,
+            train_dataset=dataset["train"],
+            eval_dataset=dataset["validation"],
+        )
+
+        # Train and save model
+        trainer.train()
+        trainer.save_model(self.model_dir)
+        tokenizer.save_pretrained(self.model_dir)
+        print("Training complete and model saved!")
+
