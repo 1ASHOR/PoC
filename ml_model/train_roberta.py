@@ -3,13 +3,13 @@ from transformers import RobertaTokenizer, RobertaForSequenceClassification, Tra
 
 # Load dataset
 dataset = load_dataset("nikesh66/Hatespeech-Dataset")
-
+print(dataset)
 # Load tokenizer
 tokenizer = RobertaTokenizer.from_pretrained("roberta-base")
 
 # preprocessing function for the datset
 def preprocess(batch):
-    return tokenizer(batch["tweet"], padding="max_length", truncation=True)
+    return tokenizer(batch["Tweet"], padding="max_length", truncation=True)
 
 # Apply the preprocess function to the dataset
 dataset = dataset.map(preprocess, batched=True)
@@ -22,7 +22,6 @@ training_args = TrainingArguments(
     output_dir="./trained-roberta",
     num_train_epochs=3,
     per_device_train_batch_size=8,
-    evaluation_strategy="epoch",
 )
 
 # Create trainer
@@ -30,7 +29,7 @@ trainer = Trainer(
     model=model,
     args=training_args,
     train_dataset=dataset["train"],
-    eval_dataset=dataset["validation"],
+    #eval_dataset=dataset["validation"],
 )
 
 # Train and save model

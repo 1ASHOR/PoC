@@ -40,7 +40,7 @@ class Homepage(QMainWindow):
 
 
     def analyze_text(self, input):
-        thread = threading.Thread(target=self.pipeline_function(input))
+        thread = threading.Thread(target=lambda: self.pipeline_function(input))
         thread.start()
 
     def pipeline_function(self, text):
