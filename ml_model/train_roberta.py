@@ -13,7 +13,7 @@ df = df[["tweet", "labels"]]
 df = df.rename(columns={"tweet": "text"})
 
 # Reduce dataset size to speed up training process
-df = df.sample(n=3000, random_state=42)
+df = df.sample(n=7000, random_state=42)
 
 # convert to HuggingFace dataset
 dataset = Dataset.from_pandas(df)
