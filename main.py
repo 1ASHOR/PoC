@@ -1,16 +1,25 @@
-# This is a sample Python script.
+from PyQt6.QtWidgets import QApplication
 
-# Press Ctrl+F5 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+from design_pattern.model_stage import ModelStage
+from design_pattern.output_stage import OutputStage
+from gui.homepage import Homepage
+from design_pattern.pipeline import Pipeline
+from design_pattern.filter_stage import FilterStage
+from ml_model.roberta import Roberta
 
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press F9 to toggle the breakpoint.
+def main():
+    app = QApplication([])
+    model = Roberta()
+    # Initialize design_pattern
+    pipeline = Pipeline([FilterStage(), ModelStage(model), OutputStage()])
+
+    # Launch GUI application and pass pipeline instance
+    application = Homepage(pipeline)
+    application.show()
+
+    app.exec()
 
 
-# Press the green button in the gutter to run the script.
 if __name__ == '__main__':
-    print_hi('PyCharm')
-
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+    main()
