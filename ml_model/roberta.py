@@ -5,7 +5,7 @@ from transformers import RobertaTokenizer, RobertaForSequenceClassification, Tra
 
 
 class Roberta:
-    def __init__(self, model_dir="trained_roberta"):
+    def __init__(self, model_dir= os.path.join(os.path.dirname(__file__), "trained-roberta")):
         self.model_dir = model_dir
         self.model = None
         self.tokenizer = None
