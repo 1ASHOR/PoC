@@ -5,6 +5,6 @@ class OutputStage(PipelineStage):
 
     def process(self, hate_probability):
         # convert to label
-        label = "hate" if hate_probability >= 0.014 else "not hate"
+        label = "hate" if hate_probability >= 0.0075 else "not hate"
         print(hate_probability, label)
         return label
